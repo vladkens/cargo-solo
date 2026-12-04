@@ -1,6 +1,6 @@
 [package]
 name = "cargo-solo"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 description = "Cross-compile Rust with the host's clang and rustup's lld: no Zig, no Docker."
 authors = ["vladkens"]
