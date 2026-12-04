@@ -1,3 +1,25 @@
+## v0.2.0 – 2026-12-04
+
+### Features
+
+- Added C++ for macOS targets built on Linux or Windows, linked against macOS's own libc++ as Xcode links it (#21)
+- Added the Apple frameworks common crates link for macOS targets (CoreFoundation, Foundation, Security, SystemConfiguration, IOKit, OpenDirectory, CoreServices) and libobjc, so chrono, native-tls, reqwest, sysinfo and notify link from Linux or Windows (#22)
+- Added CoreFoundation's, SystemConfiguration's and Security's headers from Apple's open source for macOS targets, so curl-sys, rdkafka-sys and git2 with HTTPS build from Linux or Windows (#23)
+
+### Improvements
+
+- `cargo solo fetch --target …` now also fetches the target's C++ library and works outside a project, so a Dockerfile can fetch cargo-solo's files in a layer of its own before copying the sources (#20)
+- `x86_64-apple-darwin` now defaults to macOS 10.13, so C++ with aligned `new`, such as rocksdb and duckdb, builds (#23)
+- A download cut short now resumes where it stopped, from a server that allows it (#23)
+
+### Fixes
+
+- Fixed `x86_64-pc-windows-gnu` links missing winpthreads, advapi32 or shell32, which boring-sys and lmdb-master-sys need (#19)
+
+**Full Changelog**: https://github.com/vladkens/cargo-solo/compare/v0.1.0...v0.2.0
+
+---
+
 ## v0.1.0 – 2026-11-18
 
 ### Features

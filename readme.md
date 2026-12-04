@@ -22,7 +22,7 @@
 - 🧱 **C and C++ dependencies**: `ring`, `aws-lc-rs`, SQLite, crates built with cmake
 - 🐧 **glibc 2.28**: the binary runs on Debian 10, RHEL 8 and newer
 - 🪶 **3 to 28 MB per target**, 68 MB for macOS, fetched once: no Zig, no Docker image
-- 🔐 **Nothing of ours hosted**: the distros', Zig's and LLVM's own files, pinned by SHA-256
+- 🔐 **Nothing of ours hosted**: only the upstream projects' files, pinned by SHA-256
 - 🧰 **Your flags stay yours**: `RUSTFLAGS` and `CFLAGS` work as without it
 
 ## ⚡ Quick start
@@ -86,7 +86,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: ~/.cache/cargo-solo # ~/Library/Caches/cargo-solo, ~\AppData\Local\cargo-solo
-          key: cargo-solo-${{ runner.os }}-0.1.0
+          key: cargo-solo-${{ runner.os }}-0.2.0
       - run: cargo install --locked cargo-solo
       - run: cargo solo build --release --target x86_64-unknown-linux-gnu --target aarch64-unknown-linux-musl --target x86_64-pc-windows-gnu
 ```
